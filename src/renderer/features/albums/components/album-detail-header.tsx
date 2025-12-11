@@ -82,10 +82,15 @@ export const AlbumDetailHeader = forwardRef<HTMLDivElement>((_props, ref) => {
     const firstAlbumArtist = detailQuery?.data?.albumArtists?.[0];
     const releaseYear = detailQuery?.data?.releaseYear;
 
+    const upsizedImageUrl = detailQuery?.data?.imageUrl
+        ?.replace(/&size=\d+/, '&size=450')
+        .replace(/\?width=\d+/, '?width=450')
+        .replace(/&height=\d+/, '&height=450');
+
     return (
         <Stack ref={ref}>
             <LibraryHeader
-                imageUrl={detailQuery?.data?.imageUrl}
+                imageUrl={upsizedImageUrl}
                 item={{ route: AppRoute.LIBRARY_ALBUMS, type: LibraryItem.ALBUM }}
                 title={detailQuery?.data?.name || ''}
             >
